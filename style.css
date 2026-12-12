@@ -582,6 +582,7 @@ table.ops td:first-child { white-space: nowrap; }
 .lesson-item.done .lesson-num { background: var(--green); color: #fff; }
 
 .drawer-foot { padding: 12px 16px 16px; border-top: 1px solid var(--border-dark); }
+.other-course { display: block; margin-top: 10px; color: var(--blue); font-size: 14px; font-weight: 700; }
 
 /* ---------- Cheat sheet ---------- */
 

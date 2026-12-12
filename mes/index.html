@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MES Lab - Learn Manufacturing Execution Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="mes.css">
+</head>
+<body class="mes">
+  <header class="topbar">
+    <button id="menuBtn" class="btn" aria-controls="drawer">&#9776; Lessons</button>
+    <div class="brand"><span class="logo">MES</span> MES Lab</div>
+    <button id="trackBtn" class="btn track-badge" title="Change your learning track">Track: <span id="trackName">choose</span></button>
+    <div class="progress" title="Lessons finished on this track">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <button id="glossaryBtn" class="btn">Glossary</button>
+  </header>
+
+  <main class="layout mes-layout">
+    <section class="panel lesson-panel">
+      <div class="lesson-scroll" id="lessonScroll">
+        <div class="lesson-section" id="lessonSection"></div>
+        <h1 id="lessonTitle"></h1>
+        <div class="lesson-body" id="lessonBody"></div>
+
+        <div class="missions">
+          <h2>Your missions</h2>
+          <p class="missions-note">Missions marked <span class="auto-tag">auto</span> tick themselves when you do them in the simulation.</p>
+          <ol id="missionList"></ol>
+        </div>
+
+        <div class="quiz" id="quizBox">
+          <h2>Check your understanding</h2>
+          <div id="quizList"></div>
+        </div>
+      </div>
+      <nav class="lesson-nav">
+        <button id="prevBtn" class="btn btn-back">Back</button>
+        <button id="nextBtn" class="btn btn-next">Done! Next lesson</button>
+      </nav>
+    </section>
+
+    <section class="output-col">
+      <div class="panel dark sim-panel">
+        <div class="toolbar">
+          <span class="panel-title" id="simTitle">Factory floor</span>
+          <div class="spacer"></div>
+          <button id="simResetBtn" class="btn btn-dark" title="Restart this simulation from the beginning">Restart simulation</button>
+        </div>
+        <div class="sim-root" id="simRoot"></div>
+      </div>
+      <div class="panel dark log-panel">
+        <div class="toolbar">
+          <span class="panel-title">Shop floor log</span>
+          <div class="spacer"></div>
+          <button id="clearBtn" class="btn btn-dark">Clear</button>
+        </div>
+        <div class="console" id="log" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Lessons</h2>
+      <button id="drawerClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-list" id="lessonList"></div>
+    <div class="drawer-foot">
+      <button id="drawerTrackBtn" class="btn btn-dark">Change track</button>
+      <button id="resetProgressBtn" class="btn btn-dark">Reset all progress</button>
+      <a class="other-course" href="../">Other courses: Code Lab (learn JavaScript by making games)</a>
+    </div>
+  </aside>
+
+  <dialog id="trackDialog">
+    <div class="dialog-head">
+      <h2>Choose your track</h2>
+      <button id="trackClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="track-intro">
+      <p>Everyone starts with the same six <b>core</b> lessons on how a factory runs and what an MES does. After that, each track goes deeper for a different job. You can switch tracks at any time, and your progress on core lessons carries over.</p>
+    </div>
+    <div class="track-grid" id="trackGrid"></div>
+  </dialog>
+
+  <dialog id="glossaryDialog">
+    <div class="dialog-head">
+      <h2>Glossary</h2>
+      <button id="glossaryClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="cheat-grid glossary-grid">
+      <div class="cheat-card"><h3>MES</h3><p>Manufacturing Execution System. Software that runs and records production on the shop floor in real time: what to make, on which equipment, with which materials, by whom, and how well it went.</p></div>
+      <div class="cheat-card"><h3>ERP</h3><p>Enterprise Resource Planning (for example SAP, Oracle, Dynamics). Plans the business: sales orders, purchasing, stock, costs. Thinks in days and weeks, not seconds.</p></div>
+      <div class="cheat-card"><h3>ISA-95</h3><p>The international standard (IEC 62264) that defines the levels of a manufacturing company (0 to 4) and the information that flows between ERP and MES.</p></div>
+      <div class="cheat-card"><h3>Work order</h3><p>An instruction to make a quantity of a product, for example "make 50 brackets by Friday". Also called a production order or job.</p></div>
+      <div class="cheat-card"><h3>BOM</h3><p>Bill of Materials. The list of components and quantities needed to make one unit of a product.</p></div>
+      <div class="cheat-card"><h3>Routing</h3><p>The ordered list of operations (cut, weld, paint, inspect) a product goes through, with the work centre and standard time for each.</p></div>
+      <div class="cheat-card"><h3>Operation</h3><p>One step of a routing carried out at one work centre or station.</p></div>
+      <div class="cheat-card"><h3>WIP</h3><p>Work In Progress. Units that have started production but are not finished yet.</p></div>
+      <div class="cheat-card"><h3>Lot / batch</h3><p>A quantity of material that shares the same history (same supplier delivery, same production run). Lots are the unit of traceability.</p></div>
+      <div class="cheat-card"><h3>Genealogy</h3><p>The family tree of a product: which lots went into which lots. Lets you trace backward (where did this come from?) and forward (where did this go?).</p></div>
+      <div class="cheat-card"><h3>OEE</h3><p>Overall Equipment Effectiveness = Availability &times; Performance &times; Quality. 100% means making only good parts, as fast as possible, with no stops. World class is about 85%.</p></div>
+      <div class="cheat-card"><h3>Availability</h3><p>Run time divided by planned production time. Lost to breakdowns, changeovers and waiting.</p></div>
+      <div class="cheat-card"><h3>Performance</h3><p>(Units made &times; ideal cycle time) divided by run time. Lost to slow cycles, small stops and starving.</p></div>
+      <div class="cheat-card"><h3>Quality</h3><p>Good units divided by total units made. Lost to scrap and rework.</p></div>
+      <div class="cheat-card"><h3>Reason code</h3><p>A standard label for why something happened (downtime or scrap). Consistent codes make Pareto analysis possible.</p></div>
+      <div class="cheat-card"><h3>Pareto chart</h3><p>A bar chart sorted biggest first. Usually a few causes make up most of the losses (the 80/20 rule).</p></div>
+      <div class="cheat-card"><h3>SPC</h3><p>Statistical Process Control. Plotting measurements on a control chart to spot when a process drifts before it makes scrap.</p></div>
+      <div class="cheat-card"><h3>Control limits</h3><p>Lines at the mean plus and minus 3 standard deviations. Points outside them almost never happen by chance.</p></div>
+      <div class="cheat-card"><h3>B2MML</h3><p>Business To Manufacturing Markup Language. An XML format, based on ISA-95, for messages such as production schedules and performance reports.</p></div>
+      <div class="cheat-card"><h3>OPC UA</h3><p>The standard protocol for reading and writing machine data (tags) securely across vendors.</p></div>
+      <div class="cheat-card"><h3>PLC</h3><p>Programmable Logic Controller. The industrial computer that controls a machine (level 1 in ISA-95).</p></div>
+      <div class="cheat-card"><h3>PackML</h3><p>A standard state model for machines (Idle, Execute, Held, Complete, Aborted and so on), so every machine reports status the same way.</p></div>
+      <div class="cheat-card"><h3>SCADA / HMI</h3><p>Supervisory Control And Data Acquisition: screens and systems to monitor and control machines in real time (level 2).</p></div>
+      <div class="cheat-card"><h3>Historian</h3><p>A database optimised for storing huge volumes of time-stamped machine values (temperatures, pressures, speeds).</p></div>
+      <div class="cheat-card"><h3>eBR / EBR</h3><p>Electronic Batch Record. The digital record of how a batch was made, required in regulated industries like pharma.</p></div>
+      <div class="cheat-card"><h3>21 CFR Part 11</h3><p>US FDA rule for electronic records and signatures: audit trails, unique logins, and signatures that record who, when and why.</p></div>
+      <div class="cheat-card"><h3>Payback period</h3><p>How long it takes for the savings from a project to pay back its cost.</p></div>
+      <div class="cheat-card"><h3>NPV</h3><p>Net Present Value. Future savings minus costs, with future money discounted because a pound or dollar today is worth more than one later.</p></div>
+      <div class="cheat-card"><h3>Pilot</h3><p>Rolling out to one line or area first to learn and fix problems before going wider.</p></div>
+    </div>
+  </dialog>
+
+  <script src="mes-lessons.js"></script>
+  <script src="mes-sims.js"></script>
+  <script src="mes-app.js"></script>
+</body>
+</html>

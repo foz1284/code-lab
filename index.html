@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Lab - Learn JavaScript by Making Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menuBtn" class="btn" aria-controls="drawer">&#9776; Lessons</button>
+    <div class="brand"><span class="logo">{ }</span> Code Lab</div>
+    <div class="progress" title="Lessons finished">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <button id="cheatBtn" class="btn">Cheat sheet</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel lesson-panel">
+      <div class="lesson-scroll" id="lessonScroll">
+        <div class="lesson-section" id="lessonSection"></div>
+        <h1 id="lessonTitle"></h1>
+        <div class="lesson-body" id="lessonBody"></div>
+
+        <div class="missions">
+          <h2>Your missions</h2>
+          <ol id="missionList"></ol>
+        </div>
+
+        <details class="hint" id="hintBox">
+          <summary>Stuck? Show a hint</summary>
+          <div id="hintBody"></div>
+        </details>
+
+        <div class="answer-row">
+          <button id="solutionBtn" class="btn btn-outline">Peek at the answer</button>
+          <button id="restoreBtn" class="btn btn-outline" hidden>Get my code back</button>
+        </div>
+      </div>
+      <nav class="lesson-nav">
+        <button id="prevBtn" class="btn btn-back">Back</button>
+        <button id="nextBtn" class="btn btn-next">I did it! Next lesson</button>
+      </nav>
+    </section>
+
+    <section class="panel dark editor-panel">
+      <div class="toolbar">
+        <span class="panel-title">Your code</span>
+        <div class="spacer"></div>
+        <button id="resetBtn" class="btn btn-dark" title="Put this lesson's code back to how it started">Start over</button>
+        <button id="stopBtn" class="btn btn-dark" title="Stop the game">Stop</button>
+        <button id="runBtn" class="btn btn-run" title="Run your code (Ctrl + Enter)">&#9654; Run</button>
+      </div>
+      <div class="editor-wrap">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-area">
+          <pre class="highlight" id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+          <textarea id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Code editor"></textarea>
+        </div>
+      </div>
+      <div class="editor-foot">
+        <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs your code</span>
+        <span id="saveNote">Your code saves automatically</span>
+      </div>
+    </section>
+
+    <section class="output-col">
+      <div class="panel dark game-panel" id="gamePanel">
+        <div class="toolbar">
+          <span class="panel-title">Game screen</span>
+          <div class="spacer"></div>
+          <span class="focus-hint" id="focusHint">Click the game to use the keyboard</span>
+        </div>
+        <div class="frame-wrap">
+          <iframe id="frame" sandbox="allow-scripts" title="Game screen"></iframe>
+        </div>
+      </div>
+      <div class="panel dark console-panel">
+        <div class="toolbar">
+          <span class="panel-title">Console</span>
+          <div class="spacer"></div>
+          <button id="clearBtn" class="btn btn-dark">Clear</button>
+        </div>
+        <div class="console" id="console" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Lessons</h2>
+      <button id="drawerClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-list" id="lessonList"></div>
+    <div class="drawer-foot">
+      <button id="resetProgressBtn" class="btn btn-dark">Reset all progress</button>
+    </div>
+  </aside>
+
+  <dialog id="cheatDialog">
+    <div class="dialog-head">
+      <h2>Cheat sheet</h2>
+      <button id="cheatClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>Print a message</h3>
+<pre>console.log("Hi!");
+console.log(5 + 3);</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Variables</h3>
+<pre>let score = 0;
+score = score + 10;
+score += 10;   // shortcut
+score++;       // add 1</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>If</h3>
+<pre>if (lives === 0) {
+  console.log("Game over");
+} else if (lives &lt; 3) {
+  console.log("Careful!");
+} else {
+  console.log("Doing great");
+}</pre>
+        <p><code>&amp;&amp;</code> means AND, <code>||</code> means OR</p>
+      </div>
+      <div class="cheat-card">
+        <h3>Loops</h3>
+<pre>for (let i = 0; i &lt; 10; i++) {
+  console.log(i);
+}</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Functions</h3>
+<pre>function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3)); // 5</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Rectangles</h3>
+<pre>ctx.fillStyle = "red";
+ctx.fillRect(x, y, width, height);</pre>
+        <p>The screen is 480 wide and 320 tall. y goes <b>down</b>!</p>
+      </div>
+      <div class="cheat-card">
+        <h3>Circles</h3>
+<pre>ctx.fillStyle = "gold";
+ctx.beginPath();
+ctx.arc(x, y, radius, 0, Math.PI * 2);
+ctx.fill();</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Words</h3>
+<pre>ctx.fillStyle = "white";
+ctx.font = "24px Arial";
+ctx.fillText("Score: " + score, 10, 30);</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Game loop</h3>
+<pre>function draw() {
+  // 1. clear the screen
+  ctx.fillStyle = "black";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // 2. move things
+  // 3. draw things
+  requestAnimationFrame(draw);
+}
+draw();</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Keyboard</h3>
+<pre>let leftPressed = false;
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") leftPressed = true;
+});
+document.addEventListener("keyup", function (event) {
+  if (event.key === "ArrowLeft") leftPressed = false;
+});</pre>
+        <p>Key names: <code>"ArrowUp"</code> <code>"ArrowDown"</code> <code>"ArrowLeft"</code> <code>"ArrowRight"</code> <code>" "</code> (space) <code>"a"</code> <code>"b"</code> ...</p>
+      </div>
+      <div class="cheat-card">
+        <h3>Lists</h3>
+<pre>let fruit = ["apple", "pear"];
+fruit.push("plum");   // add to the end
+fruit[0]              // "apple"
+fruit.length          // 3</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Objects</h3>
+<pre>let ball = { x: 100, y: 50, size: 10 };
+ball.x = ball.x + 5;</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Random numbers</h3>
+<pre>Math.random()          // 0 to 1
+Math.random() * 480    // 0 to 480
+Math.floor(4.7)        // 4</pre>
+      </div>
+      <div class="cheat-card">
+        <h3>Colours</h3>
+        <p>Names: red, orange, gold, lime, green, skyblue, dodgerblue, purple, hotpink, white, black, gray ...</p>
+<pre>"#ff8800"              // colour code
+"hsl(200, 80%, 50%)"   // rainbow number 0-360</pre>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

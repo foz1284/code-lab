@@ -3,221 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Code Lab - Learn JavaScript by Making Games</title>
+  <title>Code Lab</title>
+  <meta name="description" content="Hands-on labs: learn JavaScript, VB.NET, and Manufacturing Execution Systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <header class="topbar">
-    <button id="menuBtn" class="btn" aria-controls="drawer">&#9776; Lessons</button>
-    <div class="brand"><span class="logo">{ }</span> Code Lab</div>
-    <div class="progress" title="Lessons finished">
-      <div class="progress-bar"><div id="progressFill"></div></div>
-      <span id="progressText">0 / 0</span>
+  <div class="shell">
+    <div class="brand" aria-label="Code Lab">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      Code Lab
     </div>
-    <button id="cheatBtn" class="btn">Cheat sheet</button>
-  </header>
 
-  <main class="layout">
-    <section class="panel lesson-panel">
-      <div class="lesson-scroll" id="lessonScroll">
-        <div class="lesson-section" id="lessonSection"></div>
-        <h1 id="lessonTitle"></h1>
-        <div class="lesson-body" id="lessonBody"></div>
+    <main class="hero">
+      <div class="hero-copy">
+        <h1>Learn by <span>building</span>.</h1>
+        <p class="lede">Pick a lab. Write a little code, run it, and level up — games, systems, and a friendly editor in the browser.</p>
 
-        <div class="missions">
-          <h2>Your missions</h2>
-          <ol id="missionList"></ol>
+        <nav class="courses" aria-label="Courses">
+          <a class="course" data-tone="js" href="js/">
+            <span class="course-tag">JavaScript</span>
+            <h2>Code Lab</h2>
+            <p>Make games from scratch: variables, loops, canvas, Pong, and Blast-a-Brick.</p>
+            <span class="course-go">Start →</span>
+          </a>
+
+          <a class="course" data-tone="vb" href="vbnet/">
+            <span class="course-tag">VB.NET</span>
+            <h2>VB Lab</h2>
+            <p>The same game path in Visual Basic — Dim, Subs, and a live playground.</p>
+            <span class="course-go">Start →</span>
+          </a>
+
+          <a class="course" data-tone="mes" href="mes/">
+            <span class="course-tag">Manufacturing</span>
+            <h2>MES Lab</h2>
+            <p>No-code missions for newcomers, engineers, and managers on the shop floor.</p>
+            <span class="course-go">Start →</span>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="stage" aria-hidden="true">
+        <div class="stage-screen">
+          <canvas id="preview" width="480" height="320"></canvas>
         </div>
-
-        <details class="hint" id="hintBox">
-          <summary>Stuck? Show a hint</summary>
-          <div id="hintBody"></div>
-        </details>
-
-        <div class="answer-row">
-          <button id="solutionBtn" class="btn btn-outline">Peek at the answer</button>
-          <button id="restoreBtn" class="btn btn-outline" hidden>Get my code back</button>
+        <div class="stage-code">
+          <span class="tok-kw">function</span> <span class="tok-fn">draw</span>() {<br>
+          &nbsp;&nbsp;ball.x += 3;<br>
+          &nbsp;&nbsp;<span class="tok-fn">circle</span>(<span class="tok-str">"gold"</span>, ball.x, ball.y);<br>
+          }
         </div>
-      </div>
-      <nav class="lesson-nav">
-        <button id="prevBtn" class="btn btn-back">Back</button>
-        <button id="nextBtn" class="btn btn-next">I did it! Next lesson</button>
-      </nav>
-    </section>
+      </aside>
+    </main>
 
-    <section class="panel dark editor-panel">
-      <div class="toolbar">
-        <span class="panel-title">Your code</span>
-        <div class="spacer"></div>
-        <button id="resetBtn" class="btn btn-dark" title="Put this lesson's code back to how it started">Start over</button>
-        <button id="stopBtn" class="btn btn-dark" title="Stop the game">Stop</button>
-        <button id="runBtn" class="btn btn-run" title="Run your code (Ctrl + Enter)">&#9654; Run</button>
-      </div>
-      <div class="editor-wrap">
-        <div class="gutter" id="gutter" aria-hidden="true"></div>
-        <div class="code-area">
-          <pre class="highlight" id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
-          <textarea id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Code editor"></textarea>
-        </div>
-      </div>
-      <div class="editor-foot">
-        <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs your code</span>
-        <span id="saveNote">Your code saves automatically</span>
-      </div>
-    </section>
-
-    <section class="output-col">
-      <div class="panel dark game-panel" id="gamePanel">
-        <div class="toolbar">
-          <span class="panel-title">Game screen</span>
-          <div class="spacer"></div>
-          <span class="focus-hint" id="focusHint">Click the game to use the keyboard</span>
-        </div>
-        <div class="frame-wrap">
-          <iframe id="frame" sandbox="allow-scripts" title="Game screen"></iframe>
-        </div>
-      </div>
-      <div class="panel dark console-panel">
-        <div class="toolbar">
-          <span class="panel-title">Console</span>
-          <div class="spacer"></div>
-          <button id="clearBtn" class="btn btn-dark">Clear</button>
-        </div>
-        <div class="console" id="console" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
-
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head">
-      <h2>Lessons</h2>
-      <button id="drawerClose" class="btn btn-close" aria-label="Close">&times;</button>
-    </div>
-    <div class="drawer-list" id="lessonList"></div>
-    <div class="drawer-foot">
-      <button id="resetProgressBtn" class="btn btn-dark">Reset all progress</button>
-      <a class="other-course" href="mes/">Other courses: MES Lab (Manufacturing Execution Systems)</a>
-      <a class="other-course" href="vbnet/">VB Lab (learn VB.NET by making games)</a>
-    </div>
-  </aside>
-
-  <dialog id="cheatDialog">
-    <div class="dialog-head">
-      <h2>Cheat sheet</h2>
-      <button id="cheatClose" class="btn btn-close" aria-label="Close">&times;</button>
-    </div>
-    <div class="cheat-grid">
-      <div class="cheat-card">
-        <h3>Print a message</h3>
-<pre>console.log("Hi!");
-console.log(5 + 3);</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Variables</h3>
-<pre>let score = 0;
-score = score + 10;
-score += 10;   // shortcut
-score++;       // add 1</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>If</h3>
-<pre>if (lives === 0) {
-  console.log("Game over");
-} else if (lives &lt; 3) {
-  console.log("Careful!");
-} else {
-  console.log("Doing great");
-}</pre>
-        <p><code>&amp;&amp;</code> means AND, <code>||</code> means OR</p>
-      </div>
-      <div class="cheat-card">
-        <h3>Loops</h3>
-<pre>for (let i = 0; i &lt; 10; i++) {
-  console.log(i);
-}</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Functions</h3>
-<pre>function add(a, b) {
-  return a + b;
-}
-console.log(add(2, 3)); // 5</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Rectangles</h3>
-<pre>ctx.fillStyle = "red";
-ctx.fillRect(x, y, width, height);</pre>
-        <p>The screen is 480 wide and 320 tall. y goes <b>down</b>!</p>
-      </div>
-      <div class="cheat-card">
-        <h3>Circles</h3>
-<pre>ctx.fillStyle = "gold";
-ctx.beginPath();
-ctx.arc(x, y, radius, 0, Math.PI * 2);
-ctx.fill();</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Words</h3>
-<pre>ctx.fillStyle = "white";
-ctx.font = "24px Arial";
-ctx.fillText("Score: " + score, 10, 30);</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Game loop</h3>
-<pre>function draw() {
-  // 1. clear the screen
-  ctx.fillStyle = "black";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  // 2. move things
-  // 3. draw things
-  requestAnimationFrame(draw);
-}
-draw();</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Keyboard</h3>
-<pre>let leftPressed = false;
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "ArrowLeft") leftPressed = true;
-});
-document.addEventListener("keyup", function (event) {
-  if (event.key === "ArrowLeft") leftPressed = false;
-});</pre>
-        <p>Key names: <code>"ArrowUp"</code> <code>"ArrowDown"</code> <code>"ArrowLeft"</code> <code>"ArrowRight"</code> <code>" "</code> (space) <code>"a"</code> <code>"b"</code> ...</p>
-      </div>
-      <div class="cheat-card">
-        <h3>Lists</h3>
-<pre>let fruit = ["apple", "pear"];
-fruit.push("plum");   // add to the end
-fruit[0]              // "apple"
-fruit.length          // 3</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Objects</h3>
-<pre>let ball = { x: 100, y: 50, size: 10 };
-ball.x = ball.x + 5;</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Random numbers</h3>
-<pre>Math.random()          // 0 to 1
-Math.random() * 480    // 0 to 480
-Math.floor(4.7)        // 4</pre>
-      </div>
-      <div class="cheat-card">
-        <h3>Colours</h3>
-        <p>Names: red, orange, gold, lime, green, skyblue, dodgerblue, purple, hotpink, white, black, gray ...</p>
-<pre>"#ff8800"              // colour code
-"hsl(200, 80%, 50%)"   // rainbow number 0-360</pre>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="lessons.js"></script>
-  <script src="app.js"></script>
+    <p class="foot">Free courses. Progress saves in your browser.</p>
+  </div>
+  <script>
+    (function () {
+      var canvas = document.getElementById("preview");
+      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ctx = canvas.getContext("2d");
+      var x = 80, y = 160, dx = 2.4, dy = 1.8, r = 18;
+      function frame() {
+        ctx.fillStyle = "#05070f";
+        ctx.fillRect(0, 0, 480, 320);
+        for (var i = 0; i < 6; i++) {
+          ctx.fillStyle = ["#ff5d8f", "#ffd23f", "#4cc9f0"][i % 3];
+          ctx.fillRect(24 + i * 74, 36, 62, 28);
+        }
+        x += dx; y += dy;
+        if (x < r || x > 480 - r) dx = -dx;
+        if (y < r || y > 320 - r) dy = -dy;
+        ctx.beginPath();
+        ctx.fillStyle = "#ffd23f";
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#eef0ff";
+        ctx.font = "22px Fredoka, sans-serif";
+        ctx.fillText("score 120", 18, 300);
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+  </script>
 </body>
 </html>
+

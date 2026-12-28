@@ -195,6 +195,33 @@ const sample = lessons[0].samples.pass;
     }
     await page.setViewportSize({ width: 1440, height: 900 });
 
+    await step("comparison tables fit every lesson, and stack when the column is narrow", async () => {
+      for (const [width, stacked] of [[1440, true], [1000, true], [740, false], [390, true]]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (let i = 0; i < lessons.length; i++) {
+          if (lessons[i].draft || !lessons[i].teach.includes('class="compare"')) continue;
+          await page.click("#menuBtn");
+          await page.locator(".lesson-item").nth(i).click();
+          await page.waitForSelector("#drawer:not(.open)", { state: "attached" });
+          const at = `lesson ${i + 1} at ${width}px`;
+          const seen = await page.evaluate(() => {
+            const box = (el) => el.getBoundingClientRect();
+            const [weak, strong] = document.querySelectorAll("#lessonBody .compare th");
+            const [weakText, strongText] = document.querySelectorAll("#lessonBody .compare td");
+            const panel = document.querySelector("#lessonScroll");
+            return {
+              fits: document.documentElement.scrollWidth <= innerWidth && panel.scrollWidth <= panel.clientWidth,
+              stacked: box(weakText).bottom <= box(strong).top && box(strong).bottom <= box(strongText).top,
+              sideBySide: box(weak).top === box(strong).top,
+            };
+          });
+          assert.deepStrictEqual(seen, { fits: true, stacked, sideBySide: !stacked }, at);
+          if (shots) await page.locator("#lessonBody .compare").screenshot({ path: path.join(shots, `compare-${i + 1}-${width}.png`) });
+        }
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    });
+
     await step("the menu lists every lesson, and reset clears progress", async () => {
       await page.click("#menuBtn");
       assert.strictEqual(await page.locator(".lesson-item").count(), lessons.length);

@@ -29,6 +29,20 @@ body.ai {
 .compare th, .compare td { text-align: left; vertical-align: top; padding: 7px 10px; border: 1px solid #eadfca; background: #fff; }
 .compare th { background: #f5ecda; }
 
+/* In a narrow lesson column, each heading goes above its own examples instead of side by side. */
+#lessonBody { container-type: inline-size; }
+@container (max-width: 480px) {
+  .compare, .compare th, .compare td { display: block; }
+  .compare { border: 1px solid #eadfca; }
+  .compare tbody { display: flex; flex-direction: column; }
+  .compare tr { display: contents; }
+  .compare tr > :first-child { order: 1; }
+  .compare tr > :last-child { order: 2; }
+  .compare th, .compare td { border: 0; }
+  .compare td { padding-bottom: 9px; }
+  .compare tr:nth-child(3) td { padding-top: 0; font-size: 14px; color: #5e5670; }
+}
+
 #materialText { white-space: pre-wrap; }
 
 .criterion { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; line-height: 1.45; }

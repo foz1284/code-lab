@@ -94,6 +94,14 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
 
     if (!lesson.draft) {
       els.lessonBody.innerHTML = lesson.teach;
+      // The narrow layout in ai.css changes how these are displayed, which would otherwise stop
+      // screen readers treating them as tables.
+      els.lessonBody.querySelectorAll("table").forEach((table) => {
+        table.setAttribute("role", "table");
+        table.querySelectorAll("tr").forEach((el) => el.setAttribute("role", "row"));
+        table.querySelectorAll("th").forEach((el) => el.setAttribute("role", "columnheader"));
+        table.querySelectorAll("td").forEach((el) => el.setAttribute("role", "cell"));
+      });
       els.lessonSituation.innerHTML = lesson.situation;
       els.materialBox.hidden = !lesson.material;
       if (lesson.material) {

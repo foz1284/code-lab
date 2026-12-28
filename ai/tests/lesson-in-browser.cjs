@@ -4,37 +4,18 @@
 //   NODE_PATH=/tmp/pw/node_modules node ai/tests/lesson-in-browser.cjs clear-ask /tmp/shots
 // Uses Google Chrome if it is installed. Otherwise run "npx playwright install chromium" first.
 const fs = require("node:fs");
-const http = require("node:http");
 const path = require("node:path");
-const { chromium } = require("playwright");
+const { open } = require("./browser.cjs");
 const load = require("./load.cjs");
 
 const [id = "clear-ask", shots] = process.argv.slice(2);
-const ROOT = path.join(__dirname, "../..");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
-
-function serve() {
-  const server = http.createServer((req, res) => {
-    let file = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (file.endsWith("/")) file += "index.html";
-    if (!file.startsWith(ROOT) || !fs.existsSync(file)) return res.writeHead(404).end();
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }).end(fs.readFileSync(file));
-  });
-  return new Promise((done) => server.listen(0, () => done(server)));
-}
-
 (async () => {
   const lessons = load().AI_LESSONS;
   const index = lessons.findIndex((l) => l.id === id);
   const lesson = lessons[index];
   if (!lesson || lesson.draft) throw new Error("No finished lesson called " + id);
 
-  const server = await serve();
-  const browser = await chromium.launch({ channel: fs.existsSync("/usr/local/bin/google-chrome") || fs.existsSync("/usr/bin/google-chrome") ? "chrome" : undefined });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  const problems = [];
-  page.on("pageerror", (e) => problems.push(e.message));
-  page.on("console", (m) => m.type() === "error" && !/favicon|404/.test(m.text()) && problems.push(m.text()));
+  const { page, base, problems, close } = await open();
   page.on("dialog", (d) => d.accept());
 
   let sample;
@@ -69,7 +50,7 @@ function serve() {
   }
 
   try {
-    await page.goto(`http://localhost:${server.address().port}/ai/`);
+    await page.goto(base + "/ai/");
     await page.evaluate((i) => localStorage.setItem("ailab.progress.v1", JSON.stringify({ current: i })), index);
     await page.reload();
     await page.click("#connectBtn");
@@ -85,8 +66,7 @@ function serve() {
     if (problems.length) throw new Error("Errors in the page: " + problems.join("; "));
     console.log("OK: " + id + " failed, was retried and passed, with no page errors.");
   } finally {
-    await browser.close();
-    server.close();
+    await close();
   }
 })().catch((e) => {
   console.error(e.message);

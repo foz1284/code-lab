@@ -9,7 +9,7 @@ AI_LESSON("clear-ask", {
 <p>Welcome to AI Lab. In each lesson you get a goal and a real AI to talk to.</p>
 <ul>
   <li><b>This side</b> explains one idea and gives you a goal.</li>
-  <li><b>The chat</b> is where you write your prompt. You can send as many follow-ups as you like.</li>
+  <li><b>The chat</b> is where you write your prompt. You can send as many <b>follow-ups</b> (more messages in the same chat) as you like.</li>
   <li><b>The review</b> reads your whole conversation, says whether you reached the goal, and tells you what to improve.</li>
 </ul>
 

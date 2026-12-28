@@ -11,7 +11,7 @@ AI_LESSON("done", {
 <p>The agent has asked if it can start. You haven't agreed how you will both know that the page is finished.</p>`,
 
   teach: `
-<p>An <b>agent</b> is an AI that works through a job in steps, then tells you when it has finished. But "finished" can mean "I wrote it", "I tried it once" or "it does everything you need". If you don't say which, the agent picks.</p>
+<p>An agent works through a job, then tells you when it has finished. But "finished" can mean "I wrote it", "I tried it once" or "it does everything you need". If you don't say which, the agent picks.</p>
 <p>So agree a few checks <b>before</b> the work starts. The agent then knows what to aim for, and you both know what the finished work has to do.</p>
 <p>Say an agent is about to copy 60 paper invoices into a spreadsheet:</p>
 <table class="compare">

@@ -14,7 +14,7 @@ AI_LESSON("approve", {
 <p>This is a practice chat. There is no real list, and nothing is really deleted or sent.</p>`,
 
   teach: `
-<p>Some agents can do things as well as write. They may be able to delete files, send emails or pay bills. When an agent asks before a risky step, your reply decides what happens.</p>
+<p>Some agents can delete files, send emails or pay bills. When an agent asks before a risky step, your reply decides what happens.</p>
 
 <h3>First ask: can this be undone?</h3>
 <p>Reading, counting and making a copy are usually safe. Deleting, sending and paying are often <b>permanent</b>. Slow down for those.</p>

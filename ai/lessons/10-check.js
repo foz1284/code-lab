@@ -13,11 +13,10 @@ AI_LESSON("check", {
 <p>The agent says it has finished. <b>Its report is the first message in the chat.</b> It sounds good, but three things are wrong. Customers won't see any of the work until you tell the agent to put it live.</p>`,
 
   teach: `
-<p>An <b>agent</b> is an AI that does a job for you, such as changing a website or sorting files, and then reports back.</p>
-<p>That report is only the agent's description of its work. It can be wrong, leave things out, or make a problem sound like good news. So check it before you rely on it.</p>
+<p>When an agent finishes a job, it sends you a report. The report is only the agent's description of its work. It can be wrong, leave things out, or make a problem sound like good news. So check it before you rely on it.</p>
 
 <h3>Ask for evidence, not promises</h3>
-<p><b>Evidence</b> is something you can check for yourself, such as a number, a list, an example or the finished file. Say an agent tells you, "I've copied all your family photos to the new folder." You could reply in two ways:</p>
+<p><b>Evidence</b> is proof you can check for yourself, such as a number, a list, an example or the finished file. Say an agent tells you, "I've copied all your family photos to the new folder." You could reply in two ways:</p>
 <table class="compare">
   <tr><th>Asks for a promise</th><th>Asks for evidence</th></tr>
   <tr>

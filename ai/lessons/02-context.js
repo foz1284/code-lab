@@ -12,7 +12,7 @@ AI_LESSON("context", {
 <p>You want to send her a reply today.</p>`,
 
   teach: `
-<p>In the last lesson, you gave the AI facts to put in a notice. <b>Background</b> is different. It is what you know about the people and the situation, and it helps the AI decide what to say and how to say it.</p>
+<p>In lesson 1, you gave the AI facts to put in a notice. <b>Background</b> is different. It is what you know about the people and the situation, and it helps the AI decide what to say and how to say it.</p>
 <p>An AI hasn't met your customers or heard your phone calls. Without background, it tends to write something that could be for anyone.</p>
 <table class="compare">
   <tr><th>No background</th><th>With background</th></tr>

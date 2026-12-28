@@ -12,7 +12,7 @@ AI_LESSON("correct", {
 <p>Reply to the agent. It will carry on with its own plan unless you change it.</p>`,
 
   teach: `
-<p>An <b>agent</b> is an AI that works through a job in steps, often while you do something else. Sometimes it <b>drifts</b>: it adds extras, or makes the job bigger than you asked. Each new step then builds on the last one, so the sooner you step in, the less there is to undo.</p>
+<p>An agent works through a job in steps, often while you do something else. Sometimes it <b>drifts</b>: it adds extras, or makes the job bigger than you asked. Each new step then builds on the last one, so the sooner you step in, the less there is to undo.</p>
 <p>You don't have to wait until it finishes, and you don't usually have to start again. Send a message that changes its direction.</p>
 
 <h3>A complaint is not a direction</h3>

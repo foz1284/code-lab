@@ -15,7 +15,7 @@
   const LESSONS = [
     // WHAT you want: one named thing and the facts that go in it. Background is lesson 2.
     { id: "clear-ask", file: "01-clear-ask", section: BASICS, title: "Ask for one clear thing",
-      skills: ["Name the thing you want", "Give the facts it must include"] },
+      skills: ["Name the thing you want", "Give the facts it must include", "Ask for a finished version"] },
     // WHY and WHO: what the AI can't know unless told. Not facts to print (1), not rules to obey (3).
     { id: "context", file: "02-context", section: BASICS, title: "Give the background",
       skills: ["Explain the situation", "Say who it is for and what you hope will happen"] },
@@ -25,7 +25,7 @@
 
     // LAYOUT: columns, order, what to do with gaps. Not tone or style (5).
     { id: "format", file: "04-format", section: BETTER, title: "Choose the shape of the answer",
-      skills: ["Describe the layout exactly", "Say what to do with missing information"] },
+      skills: ["Name the parts of the layout", "Say what goes first", "Say what to do with missing information"] },
     // STYLE by showing, when it is hard to describe. Not layout (4).
     { id: "examples", file: "05-examples", section: BETTER, title: "Show, don't just tell",
       skills: ["Give examples to copy", "Point out the pattern that matters"] },
@@ -35,10 +35,10 @@
 
     // THE BRIEF: outcome, starting points, scope, when to report back. Proof of done is lesson 8.
     { id: "delegate", file: "07-delegate", section: MANAGE, title: "Hand over a task",
-      skills: ["Describe the outcome", "Set what is in and out of scope", "Say when to report back"] },
+      skills: ["Describe the result you want", "Say what to leave alone", "Say when to report back"] },
     // DEFINITION OF DONE, agreed before work starts. Checking finished work against it is lesson 10.
     { id: "done", file: "08-done", section: MANAGE, title: "Say what done means",
-      skills: ["Write checks with a yes or no answer", "Cover what could go wrong", "Ask for proof"] },
+      skills: ["Write checks with a yes or no answer", "Test what could go wrong", "Ask for proof"] },
     // SEVERAL AGENTS: who does what, in what order. One agent's brief is lesson 7.
     { id: "split", file: "09-split", section: MANAGE, title: "Split work between agents",
       skills: ["Break a job into separate pieces", "Run work side by side", "Bring the results together"] },

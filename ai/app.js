@@ -15,7 +15,7 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
   const els = {};
   [
     "menuBtn", "drawer", "drawerBackdrop", "drawerClose", "lessonList", "resetProgressBtn", "progressFill", "progressText",
-    "cheatBtn", "cheatDialog", "cheatClose", "lessonScroll", "lessonSection", "lessonTitle", "lessonGoal", "draftNote",
+    "cheatBtn", "cheatDialog", "cheatClose", "lessonScroll", "lessonSection", "lessonTitle", "lessonGoal", "lessonSkills", "draftNote",
     "lessonContent", "lessonBody", "lessonSituation", "materialBox", "materialLabel", "materialText", "materialBtn",
     "criteriaList", "hintBox", "hintBody", "sampleBox", "sampleBody", "prevBtn", "nextBtn", "restartBtn", "chatLog",
     "chatNotice", "composer", "stopBtn", "sendBtn", "reviewBtn", "reviewBody", "connectBtn", "connectName",
@@ -89,6 +89,7 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
     els.lessonSection.textContent = lesson.section;
     els.lessonTitle.textContent = "Lesson " + (state.current + 1) + ": " + lesson.title;
     els.lessonGoal.textContent = lesson.goal;
+    els.lessonSkills.replaceChildren(...lesson.skills.map((s) => make("li", "", s)));
     els.draftNote.hidden = !lesson.draft;
     els.lessonContent.hidden = !!lesson.draft;
 
@@ -390,6 +391,9 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
       make("p", "", met + " of " + r.criteria.length + " checks met. Review " + state.tries[lesson.id] + ".")
     );
     box.append(verdict);
+    if (r.passed && LESSONS.every((l) => state.done[l.id])) {
+      box.append(make("p", "all-done", "You have passed all " + LESSONS.length + " lessons. Use the cheat sheet to try these ideas in your own work."));
+    }
 
     if (r.manipulation) {
       const warn = make("div", "manipulation");

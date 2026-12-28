@@ -13,7 +13,7 @@ AI_LESSON("split", {
 <p>You have three agents: <b>Agent 1</b>, <b>Agent 2</b> and <b>Agent 3</b>. Any of them can do any job. In the chat you are talking to a <b>lead agent</b>. It writes up your plan and passes it on, but you decide who does what.</p>`,
 
   teach: `
-<p>An <b>agent</b> is an AI that can carry out a task, not only answer a question. When a job is big, you can use several at once. That can save time, but only if each one knows which part is its own.</p>
+<p>So far, you have worked with one agent. When a job is big, you can use several at once. That can save time, but only if each one knows which part is its own.</p>
 
 <h3>Agents don't automatically work as a team</h3>
 <p>Often, one agent can't see what another is doing. Unless your plan says who does what, two of them may do the same work, or one may start without something it needs.</p>

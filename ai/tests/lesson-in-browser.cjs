@@ -56,6 +56,11 @@ const [id = "clear-ask", shots] = process.argv.slice(2);
     await page.locator(".lesson-item").nth(index).click();
     const title = await page.textContent("#lessonTitle");
     if (title !== `Lesson ${index + 1}: ${lesson.title}`) throw new Error(`Opened "${title}" instead of ${id}`);
+    // The opening messages are part of both the chat and the example conversation.
+    const opening = (lesson.chat.opening || []).length;
+    const counts = [await page.locator("#chatLog .bubble").count(), await page.locator("#sampleBody .bubble").count()];
+    const expected = [opening, opening + lesson.samples.pass.messages.length];
+    if (String(counts) !== String(expected)) throw new Error(`Chat and example show ${counts} messages, expected ${expected}`);
     await page.click("#connectBtn");
     await page.fill("#keyInput", "test-key");
     await page.click("#connectSave");

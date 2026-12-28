@@ -63,10 +63,14 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
     return LESSONS[state.current];
   }
 
-  // The exercise's own opening messages, then the learner's conversation.
-  function conversation(lesson) {
+  // The exercise's own opening messages, then the ones that follow.
+  function withOpening(lesson, messages) {
     const opening = ((lesson.chat && lesson.chat.opening) || []).map((m) => ({ role: m.role, text: m.text, given: true }));
-    return opening.concat(state.chats[lesson.id] || []);
+    return opening.concat(messages);
+  }
+
+  function conversation(lesson) {
+    return withOpening(lesson, state.chats[lesson.id] || []);
   }
 
   // ================================================================
@@ -99,7 +103,7 @@ Write in plain English. Keep replies under 200 words unless the learner asks for
       els.hintBody.innerHTML = lesson.hint;
       els.hintBox.open = false;
       els.sampleBox.open = false;
-      els.sampleBody.replaceChildren(...lesson.samples.pass.messages.map(bubble));
+      els.sampleBody.replaceChildren(...withOpening(lesson, lesson.samples.pass.messages).map(bubble));
     }
 
     els.composer.value = state.drafts[lesson.id] || "";

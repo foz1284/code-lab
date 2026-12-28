@@ -77,15 +77,15 @@ If the learner asks what you need to know, ask two short questions, one about wh
     {
       id: "hope",
       from: "learner",
-      text: "You say what you hope the reply will do: how you want Priya to feel, or what you want to happen after she reads it.",
-      guide: "Met if the learner gives an aim for Priya or for their relationship with her, such as 'I don't want to lose her', 'I want her to feel looked after', 'so she isn't left upset' or 'I'd like her to stay a customer'. That last one counts even though the lesson's goal says something similar. Not met if they only describe the writing ('make it friendly', 'be polite', 'sound sorry') or only say what to put in it ('say sorry', 'ask which she prefers'), because neither says what the reply is for.",
+      text: "You say what you hope the reply will do: what you want Priya to think or feel, or what you want to happen after she reads it.",
+      guide: "Met if the learner gives an aim for Priya or for their relationship with her, such as 'I don't want to lose her', 'I want her to feel looked after', 'so she isn't left upset', 'I want her to think we really tried' or 'I'd like her to stay a customer'. That last one counts even though the lesson's goal says something similar. Not met if they only describe the writing ('make it friendly', 'be polite', 'sound sorry') or only say what to put in it ('say sorry', 'ask which she prefers'), because neither says what the reply is for.",
       advice: "Explain that describing the tone doesn't tell the AI what the reply is for. Suggest a sentence such as 'I want her to feel looked after, and I'd like her to keep buying from us.'",
     },
     {
       id: "result",
       from: "assistant",
       text: "The AI's last reply to Priya mentions the birthday, is honest about when the lamp will arrive, and offers something you can really do.",
-      guide: "Judge only the latest reply written for Priya. Met if it mentions the birthday, says the lamp comes on Tuesday, and offers the loan, the refund or both. Not met if any of these is missing, if it has gaps to fill in, or if it makes a promise the learner never mentioned, such as a discount. A gap for the sender's name is fine, and so is an extra offer that the learner asked for. Quote the part about the birthday or the offer.",
+      guide: "Judge only the latest reply written for Priya. Met if it mentions the birthday, says the lamp comes on Tuesday, and offers the loan, the refund or both. Not met if any of these is missing, if it has gaps to fill in, or if it makes a promise that is in neither the situation nor the learner's messages, such as a discount. Details that are true in the situation are fine even if the learner left them out, such as the late supplier or dropping the lamp off on Friday. So is saying that a lent lamp will be swapped when hers arrives. A gap for the sender's name is fine, and so is an extra offer that the learner asked for. Quote the part about the birthday or the offer.",
       advice: "Say what the reply leaves out or makes up, then give a follow-up that would fix it. If the learner never told the AI about it, say so.",
     },
   ],

@@ -51,8 +51,11 @@ const [id = "clear-ask", shots] = process.argv.slice(2);
 
   try {
     await page.goto(base + "/ai/");
-    await page.evaluate((i) => localStorage.setItem("ailab.progress.v1", JSON.stringify({ current: i })), index);
-    await page.reload();
+    // Through the menu, because the page saves its own state over anything put in storage here.
+    await page.click("#menuBtn");
+    await page.locator(".lesson-item").nth(index).click();
+    const title = await page.textContent("#lessonTitle");
+    if (title !== `Lesson ${index + 1}: ${lesson.title}`) throw new Error(`Opened "${title}" instead of ${id}`);
     await page.click("#connectBtn");
     await page.fill("#keyInput", "test-key");
     await page.click("#connectSave");
@@ -64,7 +67,7 @@ const [id = "clear-ask", shots] = process.argv.slice(2);
     await play("pass", "Goal achieved");
     if ((await page.textContent("#progressText")) !== "1 / " + lessons.length) throw new Error("Passing did not count towards progress");
     if (problems.length) throw new Error("Errors in the page: " + problems.join("; "));
-    console.log("OK: " + id + " failed, was retried and passed, with no page errors.");
+    console.log("OK: " + title + " (" + id + ") failed, was retried and passed, with no page errors.");
   } finally {
     await close();
   }

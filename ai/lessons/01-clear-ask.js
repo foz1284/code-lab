@@ -114,7 +114,7 @@ If they don't name a specific thing to write, give a few short general suggestio
         criteria: [
           { id: "thing", met: true, quote: "ok do the sign", feedback: "You settled on a sign in your second message. Asking for it in the first one would have saved a step." },
           { id: "facts", met: false, quote: "", feedback: "The AI was never told the day, the reason or when you open again. Try: \"We are closed this Thursday because our oven is being repaired. We open again on Friday at 8am.\"" },
-          { id: "finished", met: false, quote: "", feedback: "\"Make it nice\" doesn't say what a finished sign looks like. Try: \"Give me only the finished sign, ready to print.\"" },
+          { id: "finished", met: true, quote: "ok do the sign, make it nice", feedback: "You moved on from ideas and asked for the sign itself. \"Nice\" could mean anything, though. \"Give me only the finished sign, ready to print\" is clearer." },
           { id: "result", met: false, quote: "", feedback: "The sign still has [day] in two places, so you couldn't put it on the door yet. Send the missing facts and ask for the sign again." },
         ],
         summary: "You chose a sign, but the AI had none of the facts, so it left gaps.",

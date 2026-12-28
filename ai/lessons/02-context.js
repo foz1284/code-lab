@@ -53,9 +53,9 @@ How good the reply is should depend on the background they give:
 - If they give little or no background, write an ordinary, polite customer service reply that could go to anyone. Say sorry for the wait, and say the shop is looking into it and will be in touch.
 - If they explain what has happened but not who Priya is or what they hope for, write a correct, brief and businesslike reply.
 - If they explain who Priya is, why the order matters, what they can offer and what they hope for, write a warm, personal reply. Start with what matters most to her, be honest about the delay, and make the offers easy to choose between.
-Never make up a delivery date, a reason for the delay, a discount, a gift or any other promise. Don't guess why Priya ordered the lamp or how well the shop knows her. If something like this is missing, write around it. Don't leave a gap, and don't point out that it is missing.
-If the learner asks what you need to know, ask two or three short questions about Priya and the order.
-Give only the reply, with no notes before or after it. End with "Best wishes" and no name.`,
+- If they give only some of this, use what they gave and keep the rest general.
+Never make up a delivery date, a reason for the delay, a discount, a gift or any other promise, except that the shop will be in touch. Don't guess why Priya ordered the lamp or how well the shop knows her. If something like this is missing, write around it. Don't leave a gap, and don't point out that it is missing.
+If the learner asks what you need to know, ask two short questions, one about who Priya is and one about what has happened to the order. Otherwise, give only the reply, with no notes before or after it. End the reply with "Best wishes" and no name.`,
     placeholder: "Ask for a reply to Priya. What do you know that the AI doesn't?",
   },
 

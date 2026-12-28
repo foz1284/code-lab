@@ -139,7 +139,7 @@ body::before {
 
 @media (min-width: 720px) and (max-width: 959px) {
   .courses {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -215,6 +215,7 @@ body::before {
 
 .course[data-tone="mes"] .course-tag { color: var(--green); }
 .course[data-tone="vb"] .course-tag { color: var(--pink); }
+.course[data-tone="ai"] .course-tag { color: #c9a6ff; }
 
 .course h2 {
   margin: 0;

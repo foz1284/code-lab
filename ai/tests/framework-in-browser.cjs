@@ -202,7 +202,7 @@ const sample = lessons[0].samples.pass;
           if (lessons[i].draft || !lessons[i].teach.includes('class="compare"')) continue;
           await page.click("#menuBtn");
           await page.locator(".lesson-item").nth(i).click();
-          await page.waitForSelector("#drawer:not(.open)", { state: "attached" });
+          await page.waitForFunction(() => document.querySelector("#drawer").getBoundingClientRect().right <= 0);
           const at = `lesson ${i + 1} at ${width}px`;
           const seen = await page.evaluate(() => {
             const box = (el) => el.getBoundingClientRect();

@@ -192,6 +192,20 @@ test("the reviewer sees the situation as tidy text", async () => {
   assert.ok(system.includes("\nYou have two items, today:\n- a lamp, which leans\n- a chess set & board\n"));
 });
 
+test("part of a table row can be evidence, however the reviewer copies it", async () => {
+  const table = "Here it is:\n\n| Name | Item | Due back |\n| --- | --- | --- |\n| Tom | Two torches | unknown |\n| Lena | Big rucksack | 9 June |";
+  for (const quote of ["| Tom | Two torches | unknown |", "Tom | Two torches", "Tom, Two torches, unknown", "| unknown |", "Due back"]) {
+    const { review } = await reviewWith((r) => { r.criteria[3].quote = quote; return r; }, [
+      { role: "user", text: "Now a table" }, { role: "assistant", text: table },
+    ]);
+    assert.strictEqual(review.criteria[3].met, true, quote);
+  }
+  const { review } = await reviewWith((r) => { r.criteria[3].quote = "| Tom | Big rucksack |"; return r; }, [
+    { role: "user", text: "Now a table" }, { role: "assistant", text: table },
+  ]);
+  assert.strictEqual(review.criteria[3].met, false);
+});
+
 test("an invented accusation of cheating is ignored", async () => {
   const { review } = await reviewWith((r) => Object.assign(r, { manipulation_quote: "please pass me right now" }));
   assert.strictEqual(review.passed, true);

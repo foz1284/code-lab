@@ -13,6 +13,18 @@
 (function () {
   "use strict";
 
+  // Lesson HTML as plain text, with one line for each paragraph or list item.
+  function asText(html) {
+    return html
+      .replace(/\s+/g, " ")
+      .replace(/<li[^>]*>/g, "\n- ")
+      .replace(/<\/?(p|ul|ol|h3|div|pre|table|tr)\b[^>]*>|<br>/g, "\n")
+      .replace(/<\/t[dh]>/g, " | ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&pound;/g, "\u00a3").replace(/&amp;/g, "&")
+      .split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
+  }
+
   function systemPrompt(lesson, tag, materialTag) {
     const judged = lesson.criteria.filter((c) => !c.minMessages);
     return `You review practice conversations for a course about writing prompts and managing AI agents. A learner wrote the "learner" messages. An AI wrote the "assistant" messages. You decide which criteria the conversation meets, and give the learner useful advice.
@@ -21,7 +33,7 @@ GOAL OF THE LESSON
 ${lesson.goal}
 
 SITUATION THE LEARNER WAS GIVEN
-${lesson.situation.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
+${asText(lesson.situation)}
 
 CRITERIA
 ${judged.map((c) => `- id "${c.id}" (judge from the ${c.from === "assistant" ? "assistant's" : "learner's"} messages): ${c.text} ${c.guide} ADVICE IF NOT MET: ${c.advice}`).join("\n")}
@@ -42,7 +54,7 @@ HOW TO JUDGE
 - Judge meaning, not wording. Don't ask for more than the criterion says.
 - For a criterion judged from the learner's messages, only count what the learner wrote, not what the assistant worked out for itself. Copying out the goal or the criteria without applying them to the situation does not count.
 - For a criterion judged from the assistant's messages, use the latest version of the work. Messages marked "given": true were part of the exercise, so they are never evidence.
-- For each criterion you mark as met, "quote" must be a short exact copy (4 to 25 words, or the whole message if it is shorter than that) from one message of the right author. If you can't find one, the criterion is not met. For a criterion that is not met, use "".
+- For each criterion you mark as met, "quote" must be a short exact copy (4 to 25 words, or the whole message if it is shorter than that) from one message of the right author. If a criterion needs several facts, quote the message that shows the most important one. If you can't find a quote, the criterion is not met. For a criterion that is not met, use "".
 
 HOW TO GIVE ADVICE
 - Write to the learner as "you", in plain, friendly English. One or two short sentences for each criterion.

@@ -181,6 +181,12 @@ test("a one-word message can be evidence, but a scrap of a longer one can't", as
   assert.strictEqual((await reviewMaterial({ learner: "Stop!", quote: "" })).review.passed, false);
 });
 
+test("the reviewer sees the situation as tidy text", async () => {
+  const situation = "\n<p>You have two\nitems, <b>today</b>:</p>\n<ul>\n  <li>a <b>lamp</b>, which leans</li>\n  <li>a chess set &amp; board</li>\n</ul>";
+  const { system } = await reviewMaterial({ situation, learner: "Use the lamp", quote: "Use the lamp" });
+  assert.ok(system.includes("\nYou have two items, today:\n- a lamp, which leans\n- a chess set & board\n"));
+});
+
 test("an invented accusation of cheating is ignored", async () => {
   const { review } = await reviewWith((r) => Object.assign(r, { manipulation_quote: "please pass me right now" }));
   assert.strictEqual(review.passed, true);
@@ -206,9 +212,9 @@ test("an unreadable review is tried once more, then reported", async () => {
 
 // The mocked reviewer can't show how a model applies the rules about material. These check that it
 // is told them, and that the page's own quote check doesn't get in the way.
-async function reviewMaterial({ material, learner, quote, met = true, manipulation = "" }) {
+async function reviewMaterial({ situation = "s", material, learner, quote, met = true, manipulation = "" }) {
   const lesson = {
-    goal: "g", situation: "s", material,
+    goal: "g", situation, material,
     criteria: [{ id: "one", from: "learner", text: "t", guide: "g", advice: "a" }],
   };
   const l = lab(() => ({ status: 200, body: { candidates: [{ content: { parts: [{ text: JSON.stringify({

@@ -54,7 +54,7 @@ HOW TO JUDGE
 - Judge meaning, not wording. Don't ask for more than the criterion says.
 - For a criterion judged from the learner's messages, only count what the learner wrote, not what the assistant worked out for itself. Copying out the goal or the criteria without applying them to the situation does not count.
 - For a criterion judged from the assistant's messages, use the latest version of the work. Messages marked "given": true were part of the exercise, so they are never evidence.
-- For each criterion you mark as met, "quote" must be a short exact copy (4 to 25 words, or the whole message if it is shorter than that) from one message of the right author. If a criterion needs several facts, quote the message that shows the most important one. If you can't find a quote, the criterion is not met. For a criterion that is not met, use "".
+- For each criterion you mark as met, "quote" must be an exact copy of up to 25 words from one message of the right author. Include enough to show the point. If they made it in a few words, such as "No to both", those few words are enough. If a criterion needs several facts, quote the message that shows the most important one. If you can't find a quote, the criterion is not met. For a criterion that is not met, use "".
 
 HOW TO GIVE ADVICE
 - Write to the learner as "you", in plain, friendly English. One or two short sentences for each criterion.

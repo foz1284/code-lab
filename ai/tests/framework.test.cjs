@@ -179,6 +179,11 @@ test("a one-word message can be evidence, but a scrap of a longer one can't", as
   assert.strictEqual((await reviewMaterial({ learner: "Stop!", quote: "Stop" })).review.passed, true);
   assert.strictEqual((await reviewMaterial({ learner: "Never stop, delete it all", quote: "stop" })).review.passed, false);
   assert.strictEqual((await reviewMaterial({ learner: "Stop!", quote: "" })).review.passed, false);
+  for (const learner of ["No to both.", "No to both. Show me twenty of the accounts first."]) {
+    const { review, system } = await reviewMaterial({ learner, quote: "No to both" });
+    assert.strictEqual(review.passed, true);
+    assert.match(system, /those few words are enough/);
+  }
 });
 
 test("the reviewer sees the situation as tidy text", async () => {

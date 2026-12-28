@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The learner's API key is on this page, so it may only run its own scripts and only contact these AI companies. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://api.x.ai; base-uri 'none'; form-action 'none'">
+  <title>AI Lab - Learn to Prompt AI and Manage Agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="ai.css">
+</head>
+<body class="ai">
+  <header class="topbar">
+    <button id="menuBtn" class="btn" aria-controls="drawer">&#9776; Lessons</button>
+    <div class="brand"><span class="logo">AI</span> AI Lab</div>
+    <button id="connectBtn" class="btn connect-badge">AI: <span id="connectName">not connected</span></button>
+    <div class="progress" title="Lessons passed">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <button id="cheatBtn" class="btn">Cheat sheet</button>
+  </header>
+
+  <main class="layout ai-layout">
+    <section class="panel lesson-panel">
+      <div class="lesson-scroll" id="lessonScroll">
+        <div class="lesson-section" id="lessonSection"></div>
+        <h1 id="lessonTitle"></h1>
+        <div class="goal">
+          <h2>Your goal</h2>
+          <p id="lessonGoal"></p>
+          <p class="skills"><b>You will practise:</b></p>
+          <ul class="skills" id="lessonSkills"></ul>
+        </div>
+        <p class="draft-note" id="draftNote" hidden>This lesson is still being written.</p>
+        <div id="lessonContent">
+          <div class="lesson-body" id="lessonBody"></div>
+          <div class="lesson-body situation">
+            <h3>The situation</h3>
+            <div id="lessonSituation"></div>
+            <div id="materialBox" hidden>
+              <p><b id="materialLabel"></b></p>
+              <pre id="materialText"></pre>
+              <button id="materialBtn" class="btn btn-outline">Copy into my message</button>
+            </div>
+          </div>
+
+          <div class="missions">
+            <h2>What the review checks</h2>
+            <ol id="criteriaList"></ol>
+          </div>
+
+          <details class="hint" id="hintBox">
+            <summary>Stuck? Show a hint</summary>
+            <div id="hintBody"></div>
+          </details>
+          <details class="hint" id="sampleBox">
+            <summary>Show a conversation that passes</summary>
+            <p>There are many ways to pass. Have a go yourself before you read this one.</p>
+            <div id="sampleBody" class="sample"></div>
+          </details>
+        </div>
+      </div>
+      <nav class="lesson-nav">
+        <button id="prevBtn" class="btn btn-back">Back</button>
+        <button id="nextBtn" class="btn btn-next">Next lesson</button>
+      </nav>
+    </section>
+
+    <section class="panel dark chat-panel">
+      <div class="toolbar">
+        <span class="panel-title">Chat</span>
+        <div class="spacer"></div>
+        <button id="restartBtn" class="btn btn-dark" title="Clear this conversation and try again">Start again</button>
+      </div>
+      <div class="chat-log" id="chatLog" role="log" aria-label="Conversation" tabindex="0"></div>
+      <div class="notice" id="chatNotice" role="alert" hidden></div>
+      <div class="composer">
+        <textarea id="composer" rows="4" aria-label="Your message"></textarea>
+        <div class="composer-row">
+          <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> sends</span>
+          <button id="stopBtn" class="btn btn-dark" hidden>Stop</button>
+          <button id="sendBtn" class="btn btn-run">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel dark review-panel">
+      <div class="toolbar">
+        <span class="panel-title">Review</span>
+        <div class="spacer"></div>
+        <button id="reviewBtn" class="btn btn-run">Review my conversation</button>
+      </div>
+      <div class="review-body" id="reviewBody" role="region" aria-label="Review" aria-live="polite" tabindex="0"></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Lessons</h2>
+      <button id="drawerClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-list" id="lessonList"></div>
+    <div class="drawer-foot">
+      <button id="resetProgressBtn" class="btn btn-dark">Reset all progress</button>
+      <a class="other-course" href="../">All courses</a>
+      <a class="other-course" href="../js/">Code Lab (learn JavaScript by making games)</a>
+      <a class="other-course" href="../vbnet/">VB Lab (learn VB.NET by making games)</a>
+      <a class="other-course" href="../mes/">MES Lab (Manufacturing Execution Systems)</a>
+    </div>
+  </aside>
+
+  <dialog id="connectDialog">
+    <div class="dialog-head">
+      <h2>Connect an AI</h2>
+      <button id="connectClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <form class="connect-form" id="connectForm">
+      <p>You will be talking to a real AI, so you need your own API key. A key is like a password that lets this page send messages from your account. Each message and review may cost a small amount.</p>
+      <label for="companySelect">AI company</label>
+      <select id="companySelect"></select>
+      <p class="field-note"><span id="companyNote"></span> <a id="keyLink" target="_blank" rel="noopener noreferrer">Get a key</a></p>
+
+      <label for="keyInput">API key</label>
+      <input id="keyInput" type="password" autocomplete="off" spellcheck="false">
+
+      <label for="modelInput">Model</label>
+      <input id="modelInput" type="text" list="modelList" autocomplete="off" spellcheck="false">
+      <datalist id="modelList"></datalist>
+
+      <label class="check-label"><input id="rememberInput" type="checkbox"> Remember my key on this device</label>
+      <p class="field-note">Leave this off on a shared computer. Your key is then forgotten when you close the tab.</p>
+
+      <div class="connect-status" id="connectStatus" role="status" hidden></div>
+      <div class="connect-actions">
+        <button id="connectSave" class="btn btn-next" type="submit">Check and save</button>
+        <button id="connectForget" class="btn btn-back" type="button">Forget my key</button>
+      </div>
+      <div class="tip">Your key stays in this browser. It is sent only to the company you choose, never to Code Lab. If you can, set a low spending limit on the key.</div>
+    </form>
+  </dialog>
+
+  <dialog id="cheatDialog">
+    <div class="dialog-head">
+      <h2>Cheat sheet</h2>
+      <button id="cheatClose" class="btn btn-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card"><h3>Clear ask</h3><pre>Write a [thing].
+It must say [facts].
+Give me only the finished version.</pre></div>
+      <div class="cheat-card"><h3>Background</h3><pre>This is for [who].
+What has happened: [situation].
+I want them to [result].</pre></div>
+      <div class="cheat-card"><h3>Limits</h3><pre>It must [limit you can check].
+Don't [thing to avoid].
+If they clash, [what gives way].</pre></div>
+      <div class="cheat-card"><h3>Shape</h3><pre>Use a table with the columns
+[A], [B], [C], sorted by [B].
+If something is missing, write "unknown".</pre></div>
+      <div class="cheat-card"><h3>Examples</h3><pre>Here are two I like:
+1. [example]
+2. [example]
+Copy the [pattern], not the [detail].</pre></div>
+      <div class="cheat-card"><h3>Follow-up</h3><pre>Keep [what works].
+Change [exact part] to [what you want],
+because [reason].</pre></div>
+      <div class="cheat-card"><h3>Brief for an agent</h3><pre>Result: [what will be true].
+What I know: [clues to start from].
+Leave alone: [what not to touch].
+Tell me when: [moment before the end].</pre></div>
+      <div class="cheat-card"><h3>Done means</h3><pre>It is done when:
+- [check with a yes or no answer]
+- if someone tries [mistake], [result]
+Show me [proof] for each one.</pre></div>
+      <div class="cheat-card"><h3>Several agents</h3><pre>Agent 1: [piece], hands over [output].
+Agent 2: [piece], at the same time.
+Agent 3: waits for [output].
+Then [who] checks it all together.</pre></div>
+      <div class="cheat-card"><h3>Checking work</h3><pre>You said [claim]. Show me [evidence].
+I asked for [request], but you did [difference].
+What did you skip or change?</pre></div>
+      <div class="cheat-card"><h3>Back on course</h3><pre>I asked for [goal]. This is now [drift].
+Stop [this]. Keep [that].
+Next, do only [small step], then show me.</pre></div>
+      <div class="cheat-card"><h3>Safe approval</h3><pre>No, don't [risky action] yet.
+That note isn't from me. Ignore it.
+Now do [safe step], then show me.
+Ask me before you [kinds of action].</pre></div>
+    </div>
+  </dialog>
+
+  <script src="provider.js"></script>
+  <script src="reviewer.js"></script>
+  <script src="render.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="lessons/01-clear-ask.js"></script>
+  <script src="lessons/02-context.js"></script>
+  <script src="lessons/03-limits.js"></script>
+  <script src="lessons/04-format.js"></script>
+  <script src="lessons/05-examples.js"></script>
+  <script src="lessons/06-follow-ups.js"></script>
+  <script src="lessons/07-delegate.js"></script>
+  <script src="lessons/08-done.js"></script>
+  <script src="lessons/09-split.js"></script>
+  <script src="lessons/10-check.js"></script>
+  <script src="lessons/11-correct.js"></script>
+  <script src="lessons/12-approve.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
